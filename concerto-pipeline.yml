@@ -17,16 +17,23 @@ targets:
       - echo 5 | ./bin/exe/Release/hello
       - echo "Author Name is $AUTHOR_NAME"
       - echo "Favorite Book is $FAVORITE_BOOK"
+      - echo "Git Describe Using Full Clone $(git describe --long)"
     teardown:
       - rm -rf build
     runner_tags:
       - dev
       - x86
       - local
+    clone:
+      type: full
+      depth: 0
 
   test:
     depends_on:
       - build
+    clone:
+      type: lightweight
+      depth: 1
     setup:
       - cmake -S . -B build
     execute:
