@@ -9,6 +9,8 @@ targets:
     # Each target gets its own fresh checkout, so the configure step lives in
     # this target's setup phase. Files it writes (the build/ folder) carry over
     # to execute, and a failed configure skips the build.
+    image: 
+      name: mcr.microsoft.com/devcontainers/cpp:3-ubuntu24.04
     setup:
       - cmake -S . -B build
     execute:
