@@ -30,5 +30,6 @@ clobber-install:
 	rm -rf ${PREFIX_TEST_DIR}
 
 
+# Dump the contents of the package without installing it
 dump-package: build
 	dpkg-deb --contents bin/packages/hello-0.1.0.deb

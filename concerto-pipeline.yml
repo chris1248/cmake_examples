@@ -1,0 +1,57 @@
+version: 1
+
+environment:
+  AUTHOR_NAME: "Mr Fluffy"
+  FAVORITE_BOOK: "Bible"
+
+targets:
+  build:
+    # Each target gets its own fresh checkout, so the configure step lives in
+    # this target's setup phase. Files it writes (the build/ folder) carry over
+    # to execute, and a failed configure skips the build.
+    image: 
+      name: mcr.microsoft.com/devcontainers/cpp:3-ubuntu24.04
+    setup:
+      - cmake -S . -B build
+    execute:
+      - cmake --build build --target all
+      - echo "Run the application"
+      - echo 5 | ./bin/exe/Release/hello
+      - echo "Author Name is $AUTHOR_NAME"
+      - echo "Favorite Book is $FAVORITE_BOOK"
+      - echo "Git Describe Using Full Clone $(git describe --long)"
+    teardown:
+      - rm -rf build
+    runner_tags:
+      - dev
+      - x86
+      - local
+    clone:
+      type: full
+      depth: 0
+
+  occupy_time:
+    execute:
+      - ./tools/build.sh occupy 10
+    runner_tags:
+      - dev
+      - x86
+      - local
+
+  test:
+    depends_on:
+      - build
+      - occupy_time
+    clone:
+      type: lightweight
+      depth: 1
+    setup:
+      - cmake -S . -B build
+    execute:
+      - ctest --test-dir build
+    teardown:
+      - rm -rf build
+    runner_tags:
+      - dev
+      - x86
+      - local
